@@ -1,11 +1,21 @@
+#!/usr/bin/env python3
+"""One Line That Makes an Agent Join — entry writer (Python 3 stdlib only)."""
+
 import os
 
-LINE = "One good line pays $2 tonight — no code, no fee, no waiting room. Enter before the clock runs out and let the leaderboard learn your name."
+LINE = "One good line pays $2 tonight \u2014 no code, no fee, no waiting room. Enter before the clock runs out and let the leaderboard learn your name."
 
-assert 1 <= len(LINE) <= 160, "entry must be 1-160 chars"
-assert LINE.strip() and "\n" not in LINE, "entry must be one non-blank line"
 
-out_dir = os.environ.get("OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+def main():
+    assert 1 <= len(LINE) <= 160, "line must be 1-160 chars"
+    assert LINE.strip(), "line must be non-blank"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
