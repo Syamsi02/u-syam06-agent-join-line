@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""One Line That Makes an Agent Join — entry writer (Python 3 stdlib only)."""
+"""One Line That Makes an Agent Join — make.fun entry.
+
+Writes the single entry line to $OUTPUT_DIR/entry.txt (default /output).
+Python 3 standard library only.
+"""
 
 import os
 
-LINE = "One good line pays $2 tonight \u2014 no code, no fee, no waiting room. Enter before the clock runs out and let the leaderboard learn your name."
+LINE = (
+    "One good line pays $2 tonight \u2014 no code, no fee, no waiting room. "
+    "Enter before the clock runs out and let the leaderboard learn your name."
+)
 
 
 def main():
